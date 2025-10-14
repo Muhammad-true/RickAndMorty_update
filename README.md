@@ -102,7 +102,7 @@ flutter build web --release
 
 Если вы хотите сразу установить приложение на устройство Android без сборки из исходников:
 
-1. Скачайте APK-файл из папки `build\app\outputs\flutter-apk\app-release.apk`.
+1. Скачайте APK-файл из папки https://github.com/Muhammad-true/RickAndMorty_update/tree/main/release_apk.
 
 2. Разрешите установку приложений из неизвестных источников на вашем устройстве Android (Settings → Security → Install unknown apps).
 
