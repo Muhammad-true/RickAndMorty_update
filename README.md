@@ -1,8 +1,14 @@
-## RickAndMorty_update
+# **RickAndMorty_update**
 
-Небольшое Flutter‑приложение, которое показывает персонажей вселенной «Rick and Morty», используя публичный GraphQL API. В проекте применяются `graphql_flutter` для работы с GraphQL, состояние управляется через `flutter_riverpod`, изображения кешируются с помощью `cached_network_image`, а локальные данные хранятся в `hive`.
+**RickAndMorty_update** — небольшое Flutter-приложение, показывающее персонажей вселенной **«Rick and Morty»** через публичный GraphQL API.  
 
-Исходники доступны в репозитории: `https://github.com/Muhammad-true/RickAndMorty_update`.
+**Особенности проекта:**
+- Работа с **GraphQL** через `graphql_flutter`  
+- Управление состоянием с помощью **flutter_riverpod**  
+- Кеширование изображений через **cached_network_image**  
+- Локальное хранилище персонажей с помощью **hive**  
+
+Исходники доступны в репозитории: [GitHub](https://github.com/Muhammad-true/RickAndMorty_update)
 
 ### Архитектура и ключевые технологии
 - `GraphQL` через `graphql_flutter` (endpoint: https://rickandmortyapi.com/graphql)
@@ -92,6 +98,18 @@ flutter build web --release
 Проект не требует секретных ключей или `.env`. GraphQL endpoint задан по умолчанию в `lib/src/core/graphql/graphql_client.dart` и указывает на публичный API `https://rickandmortyapi.com/graphql`.
 
 ---
+## Установка APK (Android)
+
+Если вы хотите сразу установить приложение на устройство Android без сборки из исходников:
+
+1. Скачайте APK-файл из папки `build\app\outputs\flutter-apk\app-release.apk`.
+
+2. Разрешите установку приложений из неизвестных источников на вашем устройстве Android (Settings → Security → Install unknown apps).
+
+3. Установите APK, кликнув по файлу.
+
+4. Запустите приложение и наслаждайтесь просмотром персонажей вселенной «Rick and Morty».
+
 
 ## Полезные ссылки
 - Документация Flutter: https://docs.flutter.dev

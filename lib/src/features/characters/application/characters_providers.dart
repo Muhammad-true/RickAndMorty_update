@@ -4,44 +4,12 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:hive/hive.dart';
 import 'package:rick_and_morty/src/core/graphql/graphql_client.dart';
+import 'package:rick_and_morty/src/features/characters/application/caracter_state.dart';
 import 'package:rick_and_morty/src/features/characters/domain/character.dart';
 
 final graphqlClinetProvider = Provider<ValueNotifier<GraphQLClient>>((ref) {
   return client;
 });
-
-class ChracterState {
-  final List<Character> characters;
-  final int nextPage;
-  final bool isLoading;
-  final bool hasMore;
-  final String? errorMessage;
-
-  ChracterState({
-    this.characters = const [],
-    this.nextPage = 1,
-    this.isLoading = false,
-    this.hasMore = true,
-    this.errorMessage,
-  });
-
-  ChracterState copyWith({
-    List<Character>? characters,
-    int? nextPage,
-    bool? isLoading,
-    bool? hasMore,
-    String? errorMassage,
-    bool clearErrror = false,
-  }) {
-    return ChracterState(
-      characters: characters ?? this.characters,
-      nextPage: nextPage ?? this.nextPage,
-      isLoading: isLoading ?? this.isLoading,
-      hasMore: hasMore ?? this.hasMore,
-      errorMessage: clearErrror ? null : errorMassage ?? this.errorMessage,
-    );
-  }
-}
 
 class CharacterNotifier extends StateNotifier<ChracterState> {
   final Ref _ref;
@@ -94,6 +62,7 @@ class CharacterNotifier extends StateNotifier<ChracterState> {
           errorMassage: 'Не удалось загрузить данные.Проверьте интернет.',
           isLoading: false,
         );
+
         return;
       }
 

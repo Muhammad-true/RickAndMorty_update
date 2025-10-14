@@ -1,24 +1,22 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color portalGreen = Color(0xFF97F19B);
+  static const Color portalGreen = Color.fromARGB(255, 3, 252, 15);
+  static const Color portalGreenLight = Color.fromARGB(255, 255, 255, 255);
   static const Color spaceBlue = Color(0xFF0D182A);
   static const Color lightBackground = Color(0xFFF2F2F2);
-  static const Color darkSurface = Color(0xFF1B1F3B);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Roboto',
       brightness: Brightness.light,
-      scaffoldBackgroundColor: lightBackground,
-      primaryColor: portalGreen,
+      scaffoldBackgroundColor: Colors.transparent,
+      primaryColor: portalGreenLight,
       colorScheme: const ColorScheme.light(
-        primary: portalGreen,
+        primary: portalGreenLight,
         secondary: spaceBlue,
         surface: lightBackground,
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -26,9 +24,8 @@ class AppTheme {
         titleTextStyle: TextStyle(
           fontFamily: 'GetSchwifty',
           fontSize: 32,
-          color: Color.fromARGB(255, 61, 61, 61),
+          color: portalGreenLight,
         ),
-        iconTheme: IconThemeData(color: Colors.black87),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Colors.transparent,
@@ -44,14 +41,12 @@ class AppTheme {
       useMaterial3: true,
       fontFamily: 'Roboto',
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: darkSurface,
+      scaffoldBackgroundColor: Colors.transparent,
       primaryColor: portalGreen,
       colorScheme: const ColorScheme.dark(
         primary: portalGreen,
         secondary: lightBackground,
-        surface: darkSurface,
-        onPrimary: Colors.black,
-        onSecondary: Colors.black,
+        surface: spaceBlue,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -61,7 +56,6 @@ class AppTheme {
           fontSize: 32,
           color: portalGreen,
         ),
-        iconTheme: IconThemeData(color: Colors.white70),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Colors.transparent,

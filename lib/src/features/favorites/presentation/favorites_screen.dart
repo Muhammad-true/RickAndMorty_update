@@ -8,58 +8,19 @@ import 'package:rick_and_morty/src/features/characters/presentation/character_ca
 import 'package:rick_and_morty/src/features/favorites/application/favorites_provider.dart';
 import 'package:rick_and_morty/src/features/favorites/application/sort_provider.dart';
 
-class FavoritesScreen extends ConsumerStatefulWidget {
+class FavoritesScreen extends ConsumerWidget {
   const FavoritesScreen({super.key});
 
   @override
-  ConsumerState<FavoritesScreen> createState() => _FavoritesScreenState();
-}
-
-class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
-  final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
-  List<Character> _favoriteCharacters = [];
-
-  @override
-  void initState() {
-    super.initState();
-    final characterBox = Hive.box<Character>('characters');
-    final favoriteIds = ref.read(favoritesProvider);
-    _favoriteCharacters =
-        characterBox.values.where((c) => favoriteIds.contains(c.id)).toList();
-  }
-
-  void _removeFavorite(Character character, int index) {
-    ref.read(favoritesProvider.notifier).toggleFavorite(character.id);
-    _listKey.currentState?.removeItem(
-      index,
-      (context, animation) => SizeTransition(
-        sizeFactor: animation,
-        child: CharacterCard(character: character),
-      ),
-      duration: const Duration(milliseconds: 300),
-    );
-    _favoriteCharacters.removeAt(index);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final favoriteIds = ref.watch(favoritesProvider);
     final characterBox = Hive.box<Character>('characters');
     final sortType = ref.watch(sortProvider);
 
-    _favoriteCharacters =
-        characterBox.values.where((c) => favoriteIds.contains(c.id)).toList();
-
-    switch (sortType) {
-      case SortTipe.byNameAsc:
-        _favoriteCharacters.sort((a, b) => a.name.compareTo(b.name));
-        break;
-      case SortTipe.byNameDesc:
-        _favoriteCharacters.sort((a, b) => b.name.compareTo(a.name));
-        break;
-      case SortTipe.none:
-        break;
-    }
+    final favoriteCharacters =
+        characterBox.values
+            .where((character) => favoriteIds.contains(character.id))
+            .toList();
 
     IconData getSortIcon() {
       switch (sortType) {
@@ -72,7 +33,18 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
       }
     }
 
-    if (_favoriteCharacters.isEmpty) {
+    switch (sortType) {
+      case SortTipe.byNameAsc:
+        favoriteCharacters.sort((a, b) => a.name.compareTo(b.name));
+        break;
+      case SortTipe.byNameDesc:
+        favoriteCharacters.sort((a, b) => b.name.compareTo(a.name));
+        break;
+      case SortTipe.none:
+        break;
+    }
+
+    if (favoriteCharacters.isEmpty) {
       return Scaffold(
         extendBodyBehindAppBar: true,
         appBar: AppBar(
@@ -81,14 +53,12 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
           centerTitle: true,
-          backgroundColor: Colors.transparent,
+          backgroundColor: const Color.fromARGB(33, 0, 0, 0),
           elevation: 0,
           flexibleSpace: ClipRect(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
-                color: Colors.black.withAlpha((0.1 * 255).round()),
-              ),
+              child: Container(color: Colors.black.withOpacity(0.1)),
             ),
           ),
           actions: [
@@ -109,11 +79,58 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
             ),
           ],
         ),
-        body: const Center(
-          child: Text(
-            'Вы ещё никого не добавили в избранное',
-            style: TextStyle(fontSize: 18, color: Colors.white70),
-            textAlign: TextAlign.center,
+        body: Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+              child: Container(
+                padding: const EdgeInsets.all(24),
+                margin: const EdgeInsets.symmetric(horizontal: 32),
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(45, 151, 133, 133),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.white.withOpacity(0.2)),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.star,
+                      color: Color.fromARGB(212, 255, 225, 0),
+                      size: 64,
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Вы еще не добавили персонажи.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(36, 10, 10, 10),
+                        foregroundColor: const Color.fromARGB(
+                          255,
+                          241,
+                          241,
+                          241,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      onPressed: () {},
+                      child: const Text('Повторить'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       );
@@ -127,14 +144,12 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         centerTitle: true,
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color.fromARGB(33, 0, 0, 0),
         elevation: 0,
         flexibleSpace: ClipRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-            child: Container(
-              color: Colors.black.withAlpha((0.35 * 255).round()),
-            ),
+            child: Container(color: Colors.black.withOpacity(0.1)),
           ),
         ),
         actions: [
@@ -155,17 +170,30 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
           ),
         ],
       ),
-      body: AnimatedList(
-        key: _listKey,
+      body: ListView.builder(
         padding: const EdgeInsets.only(top: kToolbarHeight + 24, bottom: 80),
-        initialItemCount: _favoriteCharacters.length,
-        itemBuilder: (context, index, animation) {
-          final character = _favoriteCharacters[index];
-          return SizeTransition(
-            sizeFactor: animation,
+        itemCount: favoriteCharacters.length,
+        physics: const BouncingScrollPhysics(),
+        clipBehavior: Clip.hardEdge,
+        itemBuilder: (context, index) {
+          final character = favoriteCharacters[index];
+          final isFav = ref.watch(favoritesProvider).contains(character.id);
+          return AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            transitionBuilder:
+                (child, animation) => SizeTransition(
+                  sizeFactor: animation,
+                  axis: Axis.vertical,
+                  child: child,
+                ),
             child: CharacterCard(
+              key: ValueKey(character.id),
               character: character,
-              onFavoriteTap: () => _removeFavorite(character, index),
+              isFavorite: isFav,
+              onFavoriteToggle:
+                  () => ref
+                      .read(favoritesProvider.notifier)
+                      .toggleFavorite(character.id),
             ),
           );
         },

@@ -24,9 +24,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
 
   void _onItemTap(int index) {
     HapticFeedback.lightImpact();
-    setState(() {
-      _selectIndex = index;
-    });
+    setState(() => _selectIndex = index);
   }
 
   @override
@@ -44,13 +42,13 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                 end: Alignment.bottomRight,
                 colors:
                     isDark
-                        ? [
+                        ? const [
                           Color(0xFF1B1F3B),
                           Color(0xFF3A0CA3),
                           Color(0xFF4361EE),
                           Color(0xFF4CC9F0),
                         ]
-                        : [
+                        : const [
                           Color.fromARGB(255, 143, 209, 253),
                           Color.fromARGB(255, 255, 222, 124),
                           Color.fromARGB(255, 255, 235, 175),
@@ -66,29 +64,21 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                   colors:
                       isDark
                           ? [
-                            Colors.black.withAlpha((0.6 * 255).round()),
+                            Colors.black.withOpacity(0.6),
                             Colors.transparent,
-                            Colors.black.withAlpha((0.4 * 255).round()),
+                            Colors.black.withOpacity(0.4),
                           ]
                           : [
-                            Colors.white.withAlpha((0.2 * 255).round()),
+                            Colors.white.withOpacity(0.2),
                             Colors.transparent,
-                            Colors.black.withAlpha((0.1 * 255).round()),
+                            Colors.black.withOpacity(0.1),
                           ],
                 ),
               ),
             ),
           ),
 
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 400),
-            switchInCurve: Curves.easeInOut,
-            child: IndexedStack(
-              key: ValueKey(_selectIndex),
-              index: _selectIndex,
-              children: _widgetOptions,
-            ),
-          ),
+          IndexedStack(index: _selectIndex, children: _widgetOptions),
 
           Positioned(
             bottom: 16,
@@ -100,14 +90,12 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                 filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withAlpha((0.1 * 255).round()),
+                    color: Colors.white.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(25),
-                    border: Border.all(
-                      color: Colors.white.withAlpha((0.2 * 255).round()),
-                    ),
+                    border: Border.all(color: Colors.white.withOpacity(0.2)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withAlpha((0.3 * 255).round()),
+                        color: Colors.black.withOpacity(0.3),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -117,8 +105,8 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                     backgroundColor: Colors.transparent,
                     elevation: 0,
                     type: BottomNavigationBarType.fixed,
-                    selectedItemColor: Colors.tealAccent,
-                    unselectedItemColor: Colors.white70,
+                    selectedItemColor: Theme.of(context).colorScheme.primary,
+                    unselectedItemColor: Colors.white60,
                     selectedLabelStyle: const TextStyle(
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w600,
@@ -126,9 +114,9 @@ class _MainScreenState extends ConsumerState<MainScreen> {
                     unselectedLabelStyle: const TextStyle(
                       fontFamily: 'Poppins',
                     ),
-                    items: const <BottomNavigationBarItem>[
+                    items: const [
                       BottomNavigationBarItem(
-                        icon: Icon(Icons.list_alt),
+                        icon: Icon(Icons.group),
                         label: 'Персонажи',
                       ),
                       BottomNavigationBarItem(

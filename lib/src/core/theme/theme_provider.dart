@@ -5,10 +5,10 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
   ThemeNotifier() : super(ThemeMode.system);
 
   void togle() {
-    if (state == ThemeMode.light) {
-      state = ThemeMode.dark;
-    } else {
+    if (state == ThemeMode.dark) {
       state = ThemeMode.light;
+    } else {
+      state = ThemeMode.dark;
     }
   }
 }
