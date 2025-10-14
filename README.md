@@ -61,7 +61,7 @@ cd RickAndMorty_update
 flutter pub get
 ```
 
-3) (Опционально, если используются типы/адаптеры Hive, требующие генерации)
+3) (Опционально, используются типы/адаптеры Hive, требующие генерации)
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
