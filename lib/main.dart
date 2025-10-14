@@ -1,22 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rick_and_morty/src/features/main_screen.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:rick_and_morty/my_app.dart';
+import 'package:rick_and_morty/src/features/characters/domain/character.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(CharacterAdapter());
+  await Hive.openBox<Character>('characters');
+  await Hive.openBox<int>('favorites');
   runApp(const ProviderScope(child: MyApp()));
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Rick and Morty',
-      theme: ThemeData.light(),
-      darkTheme: ThemeData.dark(),
-      home: MainScreen(),
-    );
-  }
 }
